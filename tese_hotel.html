@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Grok - Reserva de Habitaciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://plus.unsplash.com/premium_photo-1661881436846-5a0f53025711?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aG90ZWwlMjBsb2JieXxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000');
+            background-size: cover;
+            background-position: center;
+            color: #333;
+        }
+        header {
+            background-color: rgba(0, 123, 255, 0.8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .rooms {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .room {
+            text-align: center;
+            margin: 10px;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .room img {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+        }
+        .price {
+            cursor: pointer;
+            color: #ff4500;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        footer {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        .video-container {
+            text-align: center;
+            margin: 40px 20px;
+        }
+        video {
+            width: 80%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bienvenido al Hotel TESE</h1>
+        <p>Disfruta de una estancia lujosa en nuestras habitaciones premium.</p>
+    </header>
+
+    <section class="rooms">
+        <!-- Habitaciones -->
+        <!-- ... (igual que antes) ... -->
+    </section>
+
+    <div class="video-container">
+        <h2>Presentación del Hotel</h2>
+        <video controls>
+            <source src="presentacion_hotel.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+        <audio autoplay>
+            <source src="voz_presentacion.mp3" type="audio/mpeg">
+            Tu navegador no soporta el audio.
+        </audio>
+    </div>
+
+    <footer>
+        <p>Página creada por: Orta Marmolejo Rodrigo Daniel, Martínez Chavarría Karen Danae y Balderas Aguilar Cintia Carolina</p>
+        <p>Estudiantes del TESE</p>
+    </footer>
+    <section class="rooms">
+        <div class="room">
+            <img src="https://imageio.forbes.com/specials-images/imageserve/652f603a91415a3d647fc207/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds" alt="Habitación Individual">
+            <p>Habitación Individual</p>
+            <p>Precio: <span class="price" onclick="reserve('Individual', 80)">$80/noche</span></p>
+        </div>
+        <div class="room">
+            <img src="https://bookyourluxuryhotelsuite.com/wp-content/uploads/2018/12/Types_of_Luxury_Hotel_Suites.jpg" alt="Habitación Doble">
+            <p>Habitación Doble</p>
+            <p>Precio: <span class="price" onclick="reserve('Doble', 100)">$100/noche</span></p>
+        </div>
+        <div class="room">
+            <img src="https://www.decorilla.com/online-decorating/wp-content/uploads/2021/05/Luxury-hotel-interior-design-on-the-water-1.jpeg" alt="Habitación Twin">
+            <p>Habitación Twin</p>
+            <p>Precio: <span class="price" onclick="reserve('Twin', 120)">$120/noche</span></p>
+        </div>
+        <div class="room">
+            <img src="https://tranducfurnishings.com/wp-content/uploads/2021/06/Ritz-Carlton-Grand-Lake-Florida-2v22.jpg" alt="Habitación Deluxe">
+            <p>Habitación Deluxe</p>
+            <p>Precio: <span class="price" onclick="reserve('Deluxe', 150)">$150/noche</span></p>
+        </div>
+        <div class="room">
+            <img src="https://bookyourluxuryhotelsuite.com/wp-content/uploads/2018/12/Deluxe_Suite_Gulf_Hotel_Bahrain-1024x768.jpg" alt="Suite Presidencial">
+            <p>Suite Presidencial</p>
+            <p>Precio: <span class="price" onclick="reserve('Suite Presidencial', 200)">$200/noche</span></p>
+        </div>
+    </section>
+
+    <script>
+        function reserve(type, price) {
+            if (confirm('¿Desea reservar la Habitación ' + type + ' por $' + price + '/noche?')) {
+                var name = prompt('Ingrese su nombre:');
+                var email = prompt('Ingrese su correo electrónico:');
+                var checkin_date = prompt('Ingrese la fecha de entrada (YYYY-MM-DD):');
+                var checkin_time = prompt('Ingrese la hora de entrada (HH:MM):');
+                var checkout_date = prompt('Ingrese la fecha de salida (YYYY-MM-DD):');
+                var checkout_time = prompt('Ingrese la hora de salida (HH:MM):');
+                
+                if (name && email && checkin_date && checkin_time && checkout_date && checkout_time) {
+                    alert('Reserva confirmada para ' + name + ' en Habitación ' + type + ' desde ' + checkin_date + ' ' + checkin_time + ' hasta ' + checkout_date + ' ' + checkout_time + '.');
+                } else {
+                    alert('Reserva cancelada. Por favor, complete todos los campos.');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
